@@ -1,11 +1,11 @@
 {
-	"name": "Portfolio",
-	"short_name": "Portfolio",
-	"description": "Personal portfolio built with SvelteKit and Tailwind CSS.",
+	"name": "Your Name — Portfolio",
+	"short_name": "Your Name",
+	"description": "A monochrome portfolio of identity, product and interface work.",
 	"start_url": "/",
 	"display": "standalone",
-	"background_color": "#ffffff",
-	"theme_color": "#0a0a0a",
+	"background_color": "#050505",
+	"theme_color": "#050505",
 	"icons": [
 		{
 			"src": "/favicon.svg",

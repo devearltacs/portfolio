@@ -1,56 +1,63 @@
-# sv
+# Portfolio
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A monochrome portfolio built with SvelteKit, Svelte 5 (runes), Tailwind CSS 4 and TypeScript. The site is fully static, with an editorial black-and-white layout, a right-hand navigation and an interactive 3D business card on the About page.
 
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
+## Quick start
 
 ```sh
-# create a new project
-npx sv create my-app
+pnpm install
+pnpm run dev
 ```
 
-To recreate this project with the same configuration:
+Open [http://localhost:5173](http://localhost:5173).
 
 ```sh
-# recreate this project
-pnpm dlx sv@1.1.1 create --template minimal --types ts --add prettier eslint vitest="usages:unit,component" tailwindcss="plugins:typography,forms" --install pnpm portfolio
+pnpm run check   # svelte-check + TypeScript
+pnpm run lint    # Prettier + ESLint
+pnpm run test    # Vitest (unit and browser projects)
+pnpm run build   # prerender to build/
+pnpm run preview # serve the production build locally
 ```
 
-## Adding features
+## Customising
 
-Add features to your project with `sv add`:
+### Site details
 
-```sh
-npx sv add
-```
+Edit `src/lib/config.ts` — name, role, description, email, location, availability, social links and the production `url`. The `url` must be the production origin with no trailing slash; canonical links, Open Graph tags, the sitemap and robots.txt are built from it.
 
-For example, to add Tailwind CSS:
+The web manifest at `static/manifest.webmanifest` and the favicon at `static/favicon.svg` are static files and need updating separately.
 
-```sh
-npx sv add tailwindcss
-```
+### Projects
 
-## Developing
+Project copy lives in `src/lib/data/projects.ts`. Add an entry to the `projects` array and it automatically appears on the home page, the project index, the detail route (`/projects/[slug]`), the sitemap and the "next project" link. Each project also chooses an abstract SVG cover pattern (`orbit`, `grid`, `wave`, `type`, `stack`, `dots`).
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+### Content
 
-```sh
-npm run dev
+- `src/routes/+page.svelte` — home / introduction
+- `src/routes/projects/+page.svelte` — project index
+- `src/routes/projects/[slug]/+page.svelte` — project detail
+- `src/routes/about/+page.svelte` — about + business card
+- `src/lib/components/BusinessCard.svelte` — card tilt, flip and shuffled identity
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
+The introduction and body copy currently use Lorem Ipsum placeholders.
 
-## Building
+### Fonts
 
-To create a production version of your app:
+- [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) — interface and display type
+- [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) — labels and metadata
 
-```sh
-npm run build
-```
+Both are bundled locally through `@fontsource-variable/*` (SIL Open Font License 1.1), so the site makes no third-party font requests.
 
-You can preview the production build with `npm run preview`.
+## Deployment
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+`@sveltejs/adapter-static` writes the prerendered site to `build/`. Every route is prerendered via `src/routes/+layout.ts`, and `paths: { relative: false }` in `vite.config.ts` keeps assets and links working when a host serves `404.html` from a nested unknown URL.
+
+Before deploying:
+
+1. Set the real `url` in `src/lib/config.ts`.
+2. Replace the placeholder name, email, social links, manifest and favicon.
+3. Run `pnpm run check && pnpm run lint && pnpm run test && pnpm run build`.
+
+## Stack
+
+SvelteKit 3 · Svelte 5 · Vite 8 · Tailwind CSS 4 · TypeScript 6 · Vitest 5 · pnpm 12 · Node 26
