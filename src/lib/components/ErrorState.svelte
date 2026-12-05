@@ -3,7 +3,7 @@
 
 	interface Props {
 		status: number;
-		message?: string;
+		message?: string | undefined;
 	}
 
 	let { status, message }: Props = $props();
