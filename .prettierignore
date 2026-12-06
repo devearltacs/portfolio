@@ -1,9 +1,9 @@
-# Package Managers
-package-lock.json
+node_modules
+dist
+build
+.svelte-kit
+.turbo
+coverage
+apps/admin/data
+apps/admin/drizzle
 pnpm-lock.yaml
-yarn.lock
-bun.lock
-bun.lockb
-
-# Miscellaneous
-/static/

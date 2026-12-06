@@ -1,0 +1,59 @@
+{
+	"name": "admin",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"description": "A strictly typesafe admin API and dashboard for a portfolio site.",
+	"packageManager": "pnpm@12.16.1",
+	"engines": {
+		"node": ">=22"
+	},
+	"scripts": {
+		"dev": "concurrently -k -n api,web -c blue,magenta \"pnpm dev:server\" \"pnpm dev:admin\"",
+		"dev:server": "tsx watch src/server/index.ts",
+		"dev:admin": "vite",
+		"build": "pnpm build:admin && pnpm build:server",
+		"build:admin": "vite build",
+		"build:server": "esbuild src/server/index.ts --bundle --platform=node --target=node22 --format=esm --packages=external --sourcemap --outfile=dist/server/index.js",
+		"start": "node dist/server/index.js",
+		"check": "pnpm check:server && pnpm check:admin",
+		"check:server": "tsc -p tsconfig.server.json --noEmit",
+		"check:admin": "svelte-check --tsconfig ./tsconfig.json",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"lint": "prettier --check .",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"db:generate": "drizzle-kit generate",
+		"db:migrate": "tsx src/server/db/migrate-cli.ts",
+		"db:studio": "drizzle-kit studio"
+	},
+	"dependencies": {
+		"@hono/node-server": "^2.1.11",
+		"@hono/zod-validator": "^0.9.1",
+		"@portfolio/content": "workspace:*",
+		"better-sqlite3": "^13.2.0",
+		"drizzle-orm": "^0.45.4",
+		"hono": "^4.13.23",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"@tailwindcss/forms": "^0.5.11",
+		"@tailwindcss/vite": "^4.3.5",
+		"@types/better-sqlite3": "^9.6.0",
+		"@types/node": "^26.6.11",
+		"concurrently": "^10.1.0",
+		"drizzle-kit": "^0.31.11",
+		"esbuild": "^0.28.2",
+		"prettier": "^3.10.2",
+		"prettier-plugin-svelte": "^4.2.0",
+		"svelte": "^5.60.2",
+		"svelte-check": "^4.7.9",
+		"tailwindcss": "^4.3.5",
+		"tsx": "^4.23.15",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.1",
+		"vitest": "^5.1.2"
+	}
+}
