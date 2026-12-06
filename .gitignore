@@ -1,22 +1,33 @@
-node_modules
+node_modules/
+.pnpm-store/
 
-# Output
-.output
-.vercel
-.netlify
-.wrangler
-/.svelte-kit
-/build
+# Build output
+dist/
+build/
+.svelte-kit/
+coverage/
+.turbo/
 
-# OS
-.DS_Store
-Thumbs.db
+# Local database
+apps/admin/data/*
+!apps/admin/data/.gitkeep
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
 
 # Env
 .env
 .env.*
 !.env.example
-!.env.test
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
 
 # Vite
 vite.config.js.timestamp-*
