@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+@plugin "@tailwindcss/forms";
+
+@theme {
+	--font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	--font-mono:
+		ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
+@layer base {
+	html {
+		@apply bg-neutral-100 text-neutral-900 antialiased;
+	}
+
+	body {
+		@apply min-h-screen font-sans;
+	}
+
+	::selection {
+		@apply bg-neutral-900 text-white;
+	}
+}
+
+@layer components {
+	.eyebrow {
+		@apply font-mono text-[10px] font-medium tracking-[0.22em] text-neutral-500 uppercase;
+	}
+
+	.label {
+		@apply block text-xs font-medium tracking-[0.08em] text-neutral-600 uppercase;
+	}
+
+	.hint {
+		@apply mt-1.5 text-xs leading-relaxed text-neutral-500;
+	}
+
+	.input,
+	.textarea,
+	.select {
+		@apply mt-2 block w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 shadow-xs outline-none transition placeholder:text-neutral-400 focus:border-neutral-900 focus:ring-2 focus:ring-neutral-900/10 disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-500;
+	}
+
+	.textarea {
+		@apply min-h-28 resize-y leading-relaxed;
+	}
+
+	.select {
+		@apply pr-9;
+	}
+
+	.card {
+		@apply rounded-xl border border-neutral-200 bg-white shadow-xs;
+	}
+
+	.card-section {
+		@apply border-b border-neutral-200 px-5 py-5 last:border-b-0 sm:px-6;
+	}
+
+	.btn {
+		@apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium whitespace-nowrap transition outline-none focus-visible:ring-2 focus-visible:ring-neutral-900/20 disabled:cursor-not-allowed disabled:opacity-50;
+	}
+
+	.btn-primary {
+		@apply bg-neutral-900 text-white hover:bg-neutral-800;
+	}
+
+	.btn-secondary {
+		@apply border border-neutral-300 bg-white text-neutral-800 hover:bg-neutral-50;
+	}
+
+	.btn-danger {
+		@apply border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 focus-visible:ring-red-500/20;
+	}
+
+	.btn-ghost {
+		@apply text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900;
+	}
+
+	.btn-sm {
+		@apply px-2.5 py-1.5 text-xs;
+	}
+
+	.badge {
+		@apply inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[10px] font-medium tracking-[0.08em] uppercase;
+	}
+
+	.badge-dark {
+		@apply border-neutral-900 bg-neutral-900 text-white;
+	}
+
+	.badge-muted {
+		@apply border-neutral-200 bg-neutral-100 text-neutral-500;
+	}
+
+	.badge-accent {
+		@apply border-neutral-300 bg-white text-neutral-700;
+	}
+}
